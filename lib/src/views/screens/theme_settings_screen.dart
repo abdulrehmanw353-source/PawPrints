@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:appointment_booking_app/utils/app_colors.dart';
-import 'package:appointment_booking_app/services/theme_service.dart';
+import 'package:paw_prints/utils/app_colors.dart';
+import 'package:paw_prints/services/theme_service.dart';
 
 class ThemeSettingsScreen extends StatelessWidget {
   const ThemeSettingsScreen({super.key});

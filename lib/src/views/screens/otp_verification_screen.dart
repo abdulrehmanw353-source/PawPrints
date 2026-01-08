@@ -1,7 +1,7 @@
-import 'package:appointment_booking_app/src/views/screens/update_password_screen.dart';
+import 'package:paw_prints/src/views/screens/update_password_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:appointment_booking_app/utils/app_colors.dart';
+import 'package:paw_prints/utils/app_colors.dart';
 
 class OtpVerificationScreen extends StatefulWidget {
   const OtpVerificationScreen({super.key});
@@ -98,7 +98,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
             children: <Widget>[
               // Header Title
               Text(
-                'Appointly',
+                'PawPrints',
                 style: TextStyle(fontFamily: 'Ubuntu', fontSize: 34.0, fontWeight: FontWeight.bold, color: AppColors.madiBlue),
               ),
               const SizedBox(height: 70.0),
@@ -133,8 +133,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                     // Combine the controllers to get the full OTP
                     String otp = _pin1Controller.text + _pin2Controller.text + _pin3Controller.text + _pin4Controller.text;
 
-                    print('Verify OTP Button Pressed!');
-                    print('Full OTP: $otp');
+
 
                     // TODO: Add logic to verify OTP
                     if (otp.length == 4) {

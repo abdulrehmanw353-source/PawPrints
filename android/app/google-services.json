@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "724580314024",
-    "project_id": "mad-project-c09af",
-    "storage_bucket": "mad-project-c09af.firebasestorage.app"
+    "project_number": "297764130080",
+    "project_id": "pawprints-c9f4d",
+    "storage_bucket": "pawprints-c9f4d.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:724580314024:android:b7c4b484140cb99d008b9d",
+        "mobilesdk_app_id": "1:297764130080:android:c80a1c5c6ecb4485149b45",
         "android_client_info": {
-          "package_name": "com.example.appointment_booking_app"
+          "package_name": "com.example.fflutter"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBsG8P8BPrPeErU0Rspy0IijC_HmX8_PHM"
+          "current_key": "AIzaSyCggk5qmNb6uFU5L5aduzUy3syxoZ2iPtc"
         }
       ],
       "services": {

@@ -16,7 +16,7 @@ class AuthService {
   Future<Map<String, dynamic>> signUpWithEmailPassword({
     required String email,
     required String password,
-    String role = 'patient', // Default role
+    String role = 'adopter', // Default role
   }) async {
     try {
       // Create user in Firebase Auth
@@ -63,21 +63,11 @@ class AuthService {
     }
   }
 
-  // Send Password Reset Email with App Link settings
+  // Send Password Reset Email
   Future<Map<String, dynamic>> sendPasswordResetEmail({required String email}) async {
     try {
-      // Configure settings to open the app
-      final ActionCodeSettings actionCodeSettings = ActionCodeSettings(
-        url: 'https://appointly-app.firebaseapp.com/__/auth/action?mode=resetPassword', // Your Firebase project hosting URL
-        handleCodeInApp: true,
-        androidPackageName: 'com.example.appointment_booking_app', // Replace with your actual package name found in AndroidManifest.xml
-        androidInstallApp: true,
-        androidMinimumVersion: '12',
-      );
-
-      await _auth.sendPasswordResetEmail(email: email, actionCodeSettings: actionCodeSettings);
-
-      return {'success': true, 'message': 'Password reset email sent. Please check your inbox and click the link to reset your password in the app.'};
+      await _auth.sendPasswordResetEmail(email: email);
+      return {'success': true, 'message': 'Password reset email sent. Please check your inbox.'};
     } on FirebaseAuthException catch (e) {
       return {'success': false, 'message': _getErrorMessage(e.code)};
     } catch (e) {
@@ -187,15 +177,7 @@ class AuthService {
     }
   }
 
-  // Check if email exists
-  Future<bool> checkEmailExists(String email) async {
-    try {
-      final methods = await _auth.fetchSignInMethodsForEmail(email);
-      return methods.isNotEmpty;
-    } catch (e) {
-      return false;
-    }
-  }
+
 
   // Re-authenticate user (needed for sensitive operations)
   Future<Map<String, dynamic>> reAuthenticateUser({required String email, required String password}) async {

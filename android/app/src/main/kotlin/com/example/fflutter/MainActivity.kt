@@ -1,4 +1,4 @@
-package com.example.appointment_booking_app
+package com.example.fflutter
 
 import io.flutter.embedding.android.FlutterActivity
 

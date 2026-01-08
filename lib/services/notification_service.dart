@@ -40,7 +40,7 @@ class NotificationService {
   static Future<void> showNotification({required int id, required String title, required String body, String? userId}) async {
     // 1. Show Local Notification
     try {
-      const AndroidNotificationDetails androidPlatformChannelSpecifics = AndroidNotificationDetails('appointment_channel', 'Appointments', channelDescription: 'Notifications for appointment updates', importance: Importance.max, priority: Priority.high);
+      const AndroidNotificationDetails androidPlatformChannelSpecifics = AndroidNotificationDetails('adoption_channel', 'Adoption Updates', channelDescription: 'Notifications for adoption request updates', importance: Importance.max, priority: Priority.high);
 
       const NotificationDetails platformChannelSpecifics = NotificationDetails(android: androidPlatformChannelSpecifics);
 
@@ -65,7 +65,7 @@ class NotificationService {
         body,
         tz.TZDateTime.from(scheduledTime, tz.local),
         const NotificationDetails(
-          android: AndroidNotificationDetails('appointment_channel', 'Appointments', channelDescription: 'Notifications for appointment updates', importance: Importance.max, priority: Priority.high),
+          android: AndroidNotificationDetails('adoption_channel', 'Adoption Updates', channelDescription: 'Notifications for adoption request updates', importance: Importance.max, priority: Priority.high),
         ),
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       );
@@ -92,13 +92,22 @@ class NotificationService {
     await _notificationsPlugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.requestNotificationsPermission();
   }
 
-  static Future<void> saveNotificationToFirestore(String userId, String title, String body, {DateTime? scheduledTime}) async {
+  static Future<void> saveNotificationToFirestore(
+    String userId,
+    String title,
+    String body, {
+    DateTime? scheduledTime,
+    String? type,
+    Map<String, dynamic>? data,
+  }) async {
     try {
       await FirebaseFirestore.instance.collection('users').doc(userId).collection('notifications').add({
         'title': title,
         'body': body,
         'timestamp': scheduledTime != null ? Timestamp.fromDate(scheduledTime) : FieldValue.serverTimestamp(),
         'read': false,
+        'type': type,
+        'data': data,
       });
     } catch (e) {
       debugPrint('Error saving notification to Firestore: $e');

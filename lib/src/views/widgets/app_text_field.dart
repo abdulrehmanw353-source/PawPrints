@@ -1,4 +1,4 @@
-import 'package:appointment_booking_app/utils/app_colors.dart';
+import 'package:paw_prints/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class AppTextField extends StatefulWidget {

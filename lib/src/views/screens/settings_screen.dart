@@ -1,13 +1,13 @@
 // lib/src/views/screens/settings_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:appointment_booking_app/src/views/screens/login_screen.dart';
-import 'package:appointment_booking_app/src/views/screens/patient_profile_screen.dart';
-import 'package:appointment_booking_app/src/views/screens/theme_settings_screen.dart';
-import 'package:appointment_booking_app/src/views/screens/content_screen.dart';
-import 'package:appointment_booking_app/services/auth_service.dart';
+import 'package:paw_prints/src/views/screens/login_screen.dart';
+import 'package:paw_prints/src/views/screens/user_profile_screen.dart';
+import 'package:paw_prints/src/views/screens/theme_settings_screen.dart';
+import 'package:paw_prints/src/views/screens/content_screen.dart';
+import 'package:paw_prints/services/auth_service.dart';
 
-import 'package:appointment_booking_app/utils/app_colors.dart';
+import 'package:paw_prints/utils/app_colors.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -20,10 +20,58 @@ class _SettingsScreenState extends State<SettingsScreen> {
   final _authService = AuthService();
   bool _isLoggingOut = false;
 
-  // Dummy content for the reusable content pages
-  static const String privacyPolicyContent = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. ... (Your full privacy policy text here)';
-  static const String aboutAppContent = 'Appointly v1.0.0. This app helps you book appointments with top doctors... (Your full about text here)';
-  static const String contactUsContent = 'For support, please email us at:\nsupport@appointly.com\n\nOr call us at:\n+1 (800) 555-1234';
+  // Content for the reusable content pages
+  static const String privacyPolicyContent = '''PawPrints Privacy Policy
+
+We value your privacy and are committed to protecting your personal information.
+
+Information We Collect:
+• Account information (name, email, phone)
+• Pet listings you create
+• Adoption requests you submit
+• Location data for nearby pets
+
+How We Use Your Information:
+• To facilitate pet adoption connections
+• To send notifications about adoption requests
+• To improve our services
+
+Your Data Rights:
+• You can delete your account at any time
+• You can request a copy of your data
+• You can opt out of marketing communications
+
+Contact us at privacy@pawprints.com for any privacy concerns.''';
+
+  static const String aboutAppContent = '''PawPrints v1.0.0
+
+PawPrints is a pet adoption platform designed to connect loving pets with caring families.
+
+Our Mission:
+To make pet adoption simple, safe, and accessible for everyone.
+
+Features:
+• Browse pets available for adoption
+• Submit adoption requests
+• List your pets for adoption
+• Real-time notifications
+• Secure authentication
+
+Made with ❤️ for pets everywhere.''';
+
+  static const String contactUsContent = '''Get in Touch
+
+For support, please email us at:
+support@pawprints.com
+
+Or call us at:
++1 (800) PET-LOVE
+
+Follow us on social media:
+• Instagram: @pawprintsapp
+• Twitter: @pawprintsapp
+
+We typically respond within 24 hours.''';
 
   // Handle logout
   Future<void> _handleLogout() async {
@@ -119,7 +167,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       icon: Icons.person_outline,
                       title: 'Edit Profile',
                       onTap: () {
-                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => const PatientProfileScreen()));
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => const UserProfileScreen()));
                       },
                     ),
                     _buildSettingItem(
@@ -179,7 +227,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               // Loading overlay
               if (_isLoggingOut)
                 Container(
-                  color: Colors.black.withOpacity(0.3),
+                  color: Colors.black.withValues(alpha: 0.3),
                   child: Center(child: CircularProgressIndicator(color: AppColors.madiBlue)),
                 ),
             ],

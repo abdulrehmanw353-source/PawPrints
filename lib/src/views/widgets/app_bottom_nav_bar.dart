@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:appointment_booking_app/utils/app_colors.dart';
+import 'package:paw_prints/utils/app_colors.dart';
 
 class AppBottomNavBar extends StatelessWidget {
   final int currentIndex;

@@ -1,12 +1,12 @@
 // lib/src/views/screens/login_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:appointment_booking_app/utils/app_colors.dart';
-import 'package:appointment_booking_app/src/views/widgets/app_text_field.dart';
-import 'package:appointment_booking_app/src/views/screens/sign_up_screen.dart';
-import 'package:appointment_booking_app/src/views/screens/forgot_password_screen.dart';
-import 'package:appointment_booking_app/src/views/screens/main_layout_screen.dart';
-import 'package:appointment_booking_app/services/auth_service.dart';
+import 'package:paw_prints/utils/app_colors.dart';
+import 'package:paw_prints/src/views/widgets/app_text_field.dart';
+import 'package:paw_prints/src/views/screens/sign_up_screen.dart';
+import 'package:paw_prints/src/views/screens/forgot_password_screen.dart';
+import 'package:paw_prints/src/views/screens/main_layout_screen.dart';
+import 'package:paw_prints/services/auth_service.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -129,12 +129,24 @@ class _LoginScreenState extends State<LoginScreen> {
                 children: <Widget>[
                   const SizedBox(height: 50.0),
 
-                  // Header Title
-                  Text(
-                    'Appointly',
-                    style: TextStyle(fontFamily: 'Ubuntu', fontSize: 34.0, fontWeight: FontWeight.bold, color: AppColors.madiBlue),
+                  // Logo
+                  Center(
+                    child: Image.asset(
+                      'assets/images/icon.png',
+                      height: 100,
+                      width: 100,
+                    ),
                   ),
-                  const SizedBox(height: 70.0),
+                  const SizedBox(height: 24.0),
+
+                  // Header Title
+                  Center(
+                    child: Text(
+                      'PawPrints',
+                      style: TextStyle(fontFamily: 'Ubuntu', fontSize: 34.0, fontWeight: FontWeight.bold, color: AppColors.madiBlue),
+                    ),
+                  ),
+                  const SizedBox(height: 50.0),
 
                   // Login Title
                   Text(
@@ -195,7 +207,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       onPressed: _isLoading ? null : _handleLogin,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.madiBlue,
-                        disabledBackgroundColor: AppColors.madiBlue.withOpacity(0.6),
+                        disabledBackgroundColor: AppColors.madiBlue.withValues(alpha: 0.6),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15.0)),
                         elevation: 0,
                       ),

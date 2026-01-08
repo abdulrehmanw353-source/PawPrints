@@ -50,19 +50,20 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBsG8P8BPrPeErU0Rspy0IijC_HmX8_PHM',
-    appId: '1:724580314024:android:b7c4b484140cb99d008b9d',
-    messagingSenderId: '724580314024',
-    projectId: 'mad-project-c09af',
-    storageBucket: 'mad-project-c09af.firebasestorage.app',
+    apiKey: 'AIzaSyCggk5qmNb6uFU5L5aduzUy3syxoZ2iPtc',
+    appId: '1:297764130080:android:c80a1c5c6ecb4485149b45',
+    messagingSenderId: '297764130080',
+    projectId: 'pawprints-c9f4d',
+    storageBucket: 'pawprints-c9f4d.firebasestorage.app',
   );
 
+  // iOS configuration - update these values when you add an iOS app to Firebase
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCUzxGoA5L3zGyyxgGhD-n0CUKhu_ABSwY',
-    appId: '1:724580314024:ios:4d84be744af52f70008b9d',
-    messagingSenderId: '724580314024',
-    projectId: 'mad-project-c09af',
-    storageBucket: 'mad-project-c09af.firebasestorage.app',
-    iosBundleId: 'com.example.appointmentBookingApp',
+    apiKey: 'YOUR_IOS_API_KEY',
+    appId: 'YOUR_IOS_APP_ID',
+    messagingSenderId: '297764130080',
+    projectId: 'pawprints-c9f4d',
+    storageBucket: 'pawprints-c9f4d.firebasestorage.app',
+    iosBundleId: 'com.example.pawPrints',
   );
 }

@@ -1,10 +1,10 @@
 // lib/src/views/screens/update_password_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:appointment_booking_app/utils/app_colors.dart';
-import 'package:appointment_booking_app/src/views/widgets/app_text_field.dart';
-import 'package:appointment_booking_app/src/views/screens/login_screen.dart';
-import 'package:appointment_booking_app/services/auth_service.dart';
+import 'package:paw_prints/utils/app_colors.dart';
+import 'package:paw_prints/src/views/widgets/app_text_field.dart';
+import 'package:paw_prints/src/views/screens/login_screen.dart';
+import 'package:paw_prints/services/auth_service.dart';
 
 class UpdatePasswordScreen extends StatefulWidget {
   final String? oobCode;
@@ -168,7 +168,7 @@ class _UpdatePasswordScreenState extends State<UpdatePasswordScreen> {
             children: <Widget>[
               // Header Title
               Text(
-                'Appointly',
+                'PawPrints',
                 style: TextStyle(fontFamily: 'Ubuntu', fontSize: 34.0, fontWeight: FontWeight.bold, color: AppColors.madiBlue),
               ),
               const SizedBox(height: 70.0),
@@ -223,7 +223,7 @@ class _UpdatePasswordScreenState extends State<UpdatePasswordScreen> {
                   onPressed: _isLoading ? null : _handleUpdatePassword,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.madiBlue,
-                    disabledBackgroundColor: AppColors.madiBlue.withOpacity(0.6),
+                    disabledBackgroundColor: AppColors.madiBlue.withValues(alpha: 0.6),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15.0)),
                     elevation: 0,
                   ),

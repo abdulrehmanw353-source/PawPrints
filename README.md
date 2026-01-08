@@ -1,103 +1,78 @@
-# Appointly - Doctor Appointment Booking App
+# PawPrints - Pet Adoption App
 
-Appointly is a modern, feature-rich Flutter application designed to simplify the process of booking medical appointments. It provides a seamless experience for patients to find doctors, book appointments, and manage their health schedule, while offering robust features like real-time notifications and secure authentication.
+PawPrints is a modern, feature-rich Flutter application designed to simplify the pet adoption process. It provides a seamless experience for users to find pets available for adoption, submit adoption requests, and list pets for adoption, while offering robust features like real-time notifications and secure authentication.
 
-## 🚀 Key Features
+## Features
 
-*   **📱 Seamless Authentication**:
-    *   Secure Email/Password and OTP-based Login/Sign-up.
-    *   **Persistent Login**: Users stay logged in across app restarts.
-    *   **Password Reset**: Deep linking integration allows users to reset their password directly within the app via email links.
+### For Adopters
+- **Browse Pets**: Discover available pets by category (dogs, cats, birds, etc.)
+- **Pet Details**: View comprehensive pet information including age, breed, and description
+- **Submit Requests**: Apply to adopt pets with optional message to owner
+- **Track Requests**: View status of adoption requests (pending, approved, rejected)
+- **Push Notifications**: Get notified when your request is reviewed
 
-*   **📅 Easy Appointment Booking**:
-    *   Browse doctor profiles with detailed information (Rating, Price, Experience).
-    *   Interactive calendar and time-slot selection.
-    *   **Rescheduling**: Easily reschedule existing appointments with automatic slot management.
+### For Pet Owners
+- **List Pets**: Add your pets for adoption with photos and details
+- **Manage Listings**: Edit or remove pet listings
+- **Review Requests**: Approve or reject adoption requests
+- **Notifications**: Get notified when someone is interested in your pet
 
-*   **🔔 Smart Notifications**:
-    *   **Persistent**: Notifications are stored in Firestore and persist across sessions.
-    *   **Dual Reminders**:
-        *   🔔 **15-Minute Reminder**: Get notified before your appointment starts.
-        *   ⏰ **On-Time Alert**: Receive an alert exactly when your appointment begins.
-    *   **Dynamic Updates**: Rescheduling an appointment automatically updates all pending reminders.
+### Core Features
+- **User Authentication**: Secure email/password sign-up with email verification
+- **Password Recovery**: Secure password reset via email link
+- **Theme Support**: Light, dark, and colorblind accessibility modes
+- **Profile Management**: Update personal information and profile picture
 
-*   **👨‍⚕️ Doctor Management**:
-    *   Dynamic doctor listings fetched from Firestore.
-    *   Filter doctors by category (Cardiology, Dentistry, Neurology, etc.).
+## Tech Stack
 
-*   **🎨 Enhancements**:
-    *   Clean, modern UI compliant with Material Design.
-    *   Profile management for patients.
+- **Flutter** (3.19+)
+- **Firebase Authentication** - User sign-in/sign-up with email verification
+- **Cloud Firestore** - Real-time database for pets and adoption requests
+- **Firebase Storage** - Pet image storage
+- **Provider** - State management
+- **Flutter Local Notifications** - Push notifications
 
-## 🛠️ Technology Stack
+## Getting Started
 
-*   **Framework**: [Flutter](https://flutter.dev/) (Dart)
-*   **Backend**: [Firebase](https://firebase.google.com/)
-    *   **Authentication**: User management and security.
-    *   **Cloud Firestore**: NoSQL database for appointments, doctors, and notifications.
-*   **State Management**: [Provider](https://pub.dev/packages/provider)
-*   **Key Packages**:
-    *   `flutter_local_notifications`: For scheduling and displaying local notifications.
-    *   `table_calendar`: For the interactive booking calendar.
-    *   `app_links`: For handling deep links (password reset).
-    *   `google_maps_flutter`: Map integration (prepared).
-    *   `timezone`: ensuring notifications fire at the correct local time.
+1. Clone the repository
+2. Run `flutter pub get`
+3. Configure Firebase (update `firebase_options.dart`)
+4. Run `flutter run`
 
-## ⚙️ Getting Started
+## Firebase Collections
 
-Follow these steps to set up the project locally.
-
-### Prerequisites
-
-*   **Flutter SDK**: [Install Flutter](https://docs.flutter.dev/get-started/install)
-*   **Dart SDK**: Included with Flutter.
-*   **Firebase Account**: You need a Firebase project.
-
-### Installation
-
-1.  **Clone the Repository**
-    ```bash
-    git clone https://github.com/your-username/appointment_booking_app.git
-    cd appointment_booking_app
-    ```
-
-2.  **Install Dependencies**
-    ```bash
-    flutter pub get
-    ```
-
-3.  **Firebase Configuration**
-    *   This project uses `flutterfire_cli`.
-    *   Run `flutterfire configure` to generate the `firebase_options.dart` file for your specific Firebase project.
-    *   Ensure **Authentication** (Email/Password), **Firestore**, and **Storage** are enabled in your Firebase Console.
-    *   For **Password Reset Deep Linking**:
-        *   Add your Android Package Name (`com.example.appointment_booking_app`) to your Firebase Project settings.
-        *   Ensure the SHA-1 and SHA-256 keys are added.
-
-4.  **Run the App**
-    ```bash
-    flutter run
-    ```
-
-## 📂 Project Structure
-
-```
-lib/
-├── main.dart                  # Entry point & App Configuration
-├── firebase_options.dart      # Firebase Generated Config
-├── services/                  # Business Logic & API calls (Auth, Notification, etc.)
-├── src/
-│   ├── views/
-│   │   ├── screens/           # Full-screen widgets (Login, Home, Booking)
-│   │   └── widgets/           # Reusable UI components
-│   └── ...
-└── utils/                     # Constants, Themes, and Helper functions
+### `pets`
+```json
+{
+  "name": "Buddy",
+  "category": "Dog",
+  "breed": "Golden Retriever",
+  "gender": "Male",
+  "age": "2 years",
+  "price": 150,
+  "image": "https://...",
+  "description": "Friendly and playful",
+  "location": "New York, NY",
+  "ownerId": "user123",
+  "isAdopted": false,
+  "createdAt": Timestamp
+}
 ```
 
-## 🤝 Contributing
+### `adoption_requests`
+```json
+{
+  "petId": "pet123",
+  "petName": "Buddy",
+  "adopterId": "user456",
+  "adopterName": "John Doe",
+  "ownerId": "user123",
+  "message": "I would love to adopt Buddy!",
+  "status": "Pending",
+  "createdAt": Timestamp
+}
+```
 
-Contributions are welcome! Please fork the repository and create a pull request with your changes.
+## License
 
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License.

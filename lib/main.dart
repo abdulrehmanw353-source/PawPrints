@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
-import 'package:appointment_booking_app/services/theme_service.dart';
+import 'package:paw_prints/services/theme_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:appointment_booking_app/src/views/screens/main_layout_screen.dart';
-import 'package:appointment_booking_app/src/views/screens/login_screen.dart';
-import 'package:appointment_booking_app/services/notification_service.dart';
+import 'package:paw_prints/src/views/screens/main_layout_screen.dart';
+import 'package:paw_prints/src/views/screens/login_screen.dart';
+import 'package:paw_prints/services/notification_service.dart';
 import 'firebase_options.dart';
 import 'package:app_links/app_links.dart';
-import 'package:appointment_booking_app/src/views/screens/update_password_screen.dart';
+import 'package:paw_prints/src/views/screens/update_password_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

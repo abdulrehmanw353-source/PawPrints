@@ -1,9 +1,9 @@
 // lib/src/views/screens/sign_up_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:appointment_booking_app/utils/app_colors.dart';
-import 'package:appointment_booking_app/src/views/widgets/app_text_field.dart';
-import 'package:appointment_booking_app/services/auth_service.dart';
+import 'package:paw_prints/utils/app_colors.dart';
+import 'package:paw_prints/src/views/widgets/app_text_field.dart';
+import 'package:paw_prints/services/auth_service.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -17,7 +17,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
   final _authService = AuthService();
-  String _selectedRole = 'patient';
   bool _isLoading = false;
 
   @override
@@ -72,7 +71,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     });
 
     // Attempt sign up
-    final result = await _authService.signUpWithEmailPassword(email: _emailController.text.trim(), password: _passwordController.text, role: _selectedRole);
+    final result = await _authService.signUpWithEmailPassword(email: _emailController.text.trim(), password: _passwordController.text);
 
     // Hide loading
     setState(() {
@@ -131,12 +130,24 @@ class _SignUpScreenState extends State<SignUpScreen> {
             children: <Widget>[
               const SizedBox(height: 50.0),
 
-              // Header Title
-              Text(
-                'Appointly',
-                style: TextStyle(fontFamily: 'Ubuntu', fontSize: 34.0, fontWeight: FontWeight.bold, color: AppColors.madiBlue),
+              // Logo
+              Center(
+                child: Image.asset(
+                  'assets/images/icon.png',
+                  height: 100,
+                  width: 100,
+                ),
               ),
-              const SizedBox(height: 70.0),
+              const SizedBox(height: 24.0),
+
+              // Header Title
+              Center(
+                child: Text(
+                  'PawPrints',
+                  style: TextStyle(fontFamily: 'Ubuntu', fontSize: 34.0, fontWeight: FontWeight.bold, color: AppColors.madiBlue),
+                ),
+              ),
+              const SizedBox(height: 50.0),
 
               // Sign Up Title
               Text(
@@ -183,35 +194,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
               // Confirm Password Text Field
               AppTextField(controller: _confirmPasswordController, hintText: 'Confirm password', isPassword: true),
-              const SizedBox(height: 24.0),
-
-              // Role Selection
-              Text(
-                'I am a',
-                style: TextStyle(fontFamily: 'Ubuntu', fontSize: 16.0, fontWeight: FontWeight.bold, color: Colors.black),
-              ),
-              const SizedBox(height: 8.0),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                decoration: BoxDecoration(color: Colors.grey[100], borderRadius: BorderRadius.circular(15.0)),
-                child: DropdownButtonHideUnderline(
-                  child: DropdownButton<String>(
-                    value: _selectedRole,
-                    isExpanded: true,
-                    items: ['patient', 'doctor'].map((String role) {
-                      return DropdownMenuItem<String>(
-                        value: role,
-                        child: Text(role == 'patient' ? 'Patient' : 'Doctor', style: TextStyle(fontFamily: 'Ubuntu', fontSize: 16.0)),
-                      );
-                    }).toList(),
-                    onChanged: (String? newValue) {
-                      setState(() {
-                        _selectedRole = newValue!;
-                      });
-                    },
-                  ),
-                ),
-              ),
               const SizedBox(height: 30.0),
 
               // Sign Up Button
@@ -222,7 +204,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   onPressed: _isLoading ? null : _handleSignUp,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.madiBlue,
-                    disabledBackgroundColor: AppColors.madiBlue.withOpacity(0.6),
+                    disabledBackgroundColor: AppColors.madiBlue.withValues(alpha: 0.6),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15.0)),
                     elevation: 0,
                   ),

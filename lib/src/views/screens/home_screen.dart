@@ -1,11 +1,11 @@
 // lib/src/views/screens/home_screen.dart
 import 'package:flutter/material.dart';
-import 'package:appointment_booking_app/utils/app_colors.dart';
-import 'package:appointment_booking_app/src/views/screens/category_doctors_screen.dart';
-import 'package:appointment_booking_app/src/views/widgets/doctor_card.dart';
-import 'package:appointment_booking_app/src/views/screens/notifications_screen.dart';
-import 'package:appointment_booking_app/services/doctor_service.dart';
-import 'package:appointment_booking_app/src/views/screens/main_layout_screen.dart';
+import 'package:paw_prints/utils/app_colors.dart';
+import 'package:paw_prints/src/views/screens/category_pets_screen.dart';
+import 'package:paw_prints/src/views/widgets/pet_card.dart';
+import 'package:paw_prints/src/views/screens/notifications_screen.dart';
+import 'package:paw_prints/services/pet_service.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -15,18 +15,21 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final DoctorService _doctorService = DoctorService();
+  final PetService _petService = PetService();
+  final user = FirebaseAuth.instance.currentUser;
 
-  // Specialty categories
-  final List<Map<String, dynamic>> _specialties = [
-    {'name': 'Neurologist', 'icon': Icons.psychology},
-    {'name': 'Cardiologist', 'icon': Icons.favorite},
-    {'name': 'Dentist', 'icon': Icons.healing},
-    {'name': 'Therapist', 'icon': Icons.medical_services},
+  // Pet categories
+  final List<Map<String, dynamic>> _categories = [
+    {'name': 'Dog', 'icon': Icons.pets},
+    {'name': 'Cat', 'icon': Icons.catching_pokemon},
+    {'name': 'Bird', 'icon': Icons.flutter_dash},
+    {'name': 'Other', 'icon': Icons.cruelty_free},
   ];
 
   @override
   Widget build(BuildContext context) {
+    final userName = user?.displayName ?? 'Pet Lover';
+    
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SingleChildScrollView(
@@ -46,22 +49,29 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         RichText(
                           text: TextSpan(
-                            style: TextStyle(fontFamily: 'Ubuntu', fontSize: 24.0, fontWeight: FontWeight.bold),
+                            style: const TextStyle(fontFamily: 'Ubuntu', fontSize: 24.0, fontWeight: FontWeight.bold),
                             children: [
                               TextSpan(
                                 text: 'Hello, ',
                                 style: TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color),
                               ),
                               TextSpan(
-                                text: 'Appointly 👋',
+                                text: '$userName ',
                                 style: TextStyle(color: AppColors.madiBlue),
+                              ),
+                              WidgetSpan(
+                                child: Image.asset(
+                                  'assets/images/icon.png',
+                                  height: 24,
+                                  width: 24,
+                                ),
                               ),
                             ],
                           ),
                         ),
                         const SizedBox(height: 4.0),
                         Text(
-                          'How are you today?',
+                          'Find your new best friend!',
                           style: TextStyle(fontFamily: 'Ubuntu', fontSize: 14.0, color: Colors.grey[400], fontWeight: FontWeight.w400),
                         ),
                       ],
@@ -72,7 +82,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: IconButton(
                         icon: Icon(Icons.notifications_outlined, color: Theme.of(context).iconTheme.color, size: 28),
                         onPressed: () {
-                          // Navigate to Notifications Screen
                           Navigator.of(context).push(MaterialPageRoute(builder: (context) => const NotificationsScreen()));
                         },
                       ),
@@ -81,26 +90,26 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(height: 30.0),
 
-                // Specialty Categories
+                // Pet Categories
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: _specialties.map((specialty) {
-                    return _buildSpecialtyCard(specialty['name'], specialty['icon']);
+                  children: _categories.map((category) {
+                    return _buildCategoryCard(category['name'], category['icon']);
                   }).toList(),
                 ),
                 const SizedBox(height: 30.0),
 
-                // Top Doctors Header
+                // Featured Pets Header
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Top Doctors',
+                      'Featured Pets',
                       style: TextStyle(fontFamily: 'Ubuntu', fontSize: 20.0, fontWeight: FontWeight.bold, color: Theme.of(context).textTheme.titleLarge?.color),
                     ),
                     TextButton(
                       onPressed: () {
-                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => const CategoryDoctorsScreen(categoryName: null)));
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => const CategoryPetsScreen(categoryName: null)));
                       },
                       child: Text(
                         'See all',
@@ -111,9 +120,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(height: 16.0),
 
-                // Top Doctors List with StreamBuilder
-                StreamBuilder<List<Doctor>>(
-                  stream: _doctorService.getTopDoctors(),
+                // Featured Pets List with StreamBuilder
+                StreamBuilder<List<Pet>>(
+                  stream: _petService.getFeaturedPets(),
                   builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.waiting) {
                       return const Center(child: CircularProgressIndicator());
@@ -122,13 +131,29 @@ class _HomeScreenState extends State<HomeScreen> {
                       return Center(child: Text('Error: ${snapshot.error}'));
                     }
                     if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                      return const Center(child: Text('No doctors found.'));
+                      return Center(
+                        child: Column(
+                          children: [
+                            Icon(Icons.pets, size: 64, color: Colors.grey[400]),
+                            const SizedBox(height: 16),
+                            Text(
+                              'No pets available yet',
+                              style: TextStyle(color: Colors.grey[400], fontSize: 16),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              'Be the first to list a pet for adoption!',
+                              style: TextStyle(color: Colors.grey[500], fontSize: 14),
+                            ),
+                          ],
+                        ),
+                      );
                     }
 
-                    final doctors = snapshot.data!;
+                    final pets = snapshot.data!;
                     return Column(
-                      children: doctors.map((doctor) {
-                        return DoctorCard(doctor: doctor.toMap());
+                      children: pets.map((pet) {
+                        return PetCard(pet: pet);
                       }).toList(),
                     );
                   },
@@ -142,11 +167,11 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // Specialty Card Widget
-  Widget _buildSpecialtyCard(String name, IconData icon) {
+  // Category Card Widget
+  Widget _buildCategoryCard(String name, IconData icon) {
     return GestureDetector(
       onTap: () {
-        Navigator.of(context).push(MaterialPageRoute(builder: (context) => CategoryDoctorsScreen(categoryName: name)));
+        Navigator.of(context).push(MaterialPageRoute(builder: (context) => CategoryPetsScreen(categoryName: name)));
       },
       child: Column(
         children: [
@@ -156,7 +181,7 @@ class _HomeScreenState extends State<HomeScreen> {
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
               borderRadius: BorderRadius.circular(20),
-              boxShadow: [BoxShadow(color: Colors.grey.withValues(alpha: 0.1), spreadRadius: 2, blurRadius: 8, offset: Offset(0, 2))],
+              boxShadow: [BoxShadow(color: Colors.grey.withValues(alpha: 0.1), spreadRadius: 2, blurRadius: 8, offset: const Offset(0, 2))],
             ),
             child: Icon(icon, size: 35, color: Theme.of(context).iconTheme.color),
           ),
